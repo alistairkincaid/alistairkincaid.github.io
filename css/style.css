@@ -217,7 +217,7 @@ ul { list-style: none; margin: 0; padding: 0; }
   inset: 7.3% 10.4% 7.8% 10%;
   border-radius: 50% 50% 0 0 / 37% 37% 0 0;
   overflow: hidden;
-  background: var(--grey);
+  background: #000;   /* black (not grey) for the split second before the clip's first frame shows */
 }
 .portal__video {
   width: 100%; height: 100%;

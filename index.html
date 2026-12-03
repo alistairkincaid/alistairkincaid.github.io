@@ -17,8 +17,9 @@
   <meta name="twitter:image" content="https://alistairkincaid.github.io/assets/img/link-preview.jpg">
   <link rel="icon" href="assets/img/favicon.svg?v=2" type="image/svg+xml">
   <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png?v=2">
+  <link rel="preload" href="assets/video/portal-clip.jpg" as="image">
   <link rel="preload" href="assets/fonts/KodeMono-VariableFont_wght.ttf" as="font" type="font/ttf" crossorigin>
-  <link rel="stylesheet" href="css/style.css?v=20261204b">
+  <link rel="stylesheet" href="css/style.css?v=20261204c">
 </head>
 <body id="top">
 
@@ -71,7 +72,7 @@
         </svg>
         <button class="portal__frame" id="portalBtn" aria-label="Play showreel">
           <div class="portal__window">
-            <video class="portal__video" src="assets/video/portal-clip.mp4"
+            <video class="portal__video" src="assets/video/portal-clip.mp4" poster="assets/video/portal-clip.jpg"
                    autoplay muted loop playsinline preload="auto"></video>
             <span class="portal__shade" aria-hidden="true"></span>
           </div>
@@ -126,7 +127,7 @@
         <video class="reel__video" id="reelVideo" src="assets/video/reel-2026-cut4.mp4" data-portrait-src="assets/video/reel-2026-9x16-v2.mp4"
                playsinline preload="metadata"></video>
         <!-- copy of the portal clip, so the morph starts on the frame you clicked -->
-        <video class="reel__teaser" id="reelTeaser" src="assets/video/portal-clip.mp4"
+        <video class="reel__teaser" id="reelTeaser" src="assets/video/portal-clip.mp4" poster="assets/video/portal-clip.jpg"
                muted loop playsinline preload="auto"></video>
         <!-- click the video to pause: same 50% black wash as the portal hover + the static play button -->
         <button class="reel__toggle" id="reelToggle" aria-label="Pause showreel">
@@ -171,6 +172,6 @@
     </div>
   </div>
 
-  <script src="js/main.js?v=20261204b"></script>
+  <script src="js/main.js?v=20261204c"></script>
 </body>
 </html>
