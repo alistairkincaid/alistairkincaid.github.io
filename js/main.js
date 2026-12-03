@@ -879,9 +879,11 @@ clips.forEach(c => { if (c.pv) ahead.observe(c.box); });
     const outside = grow(flood(thick, W, H, edge), W, H, R + 1);
     const opening = grow(flood(thick, W, H, [Math.round(cy) * W + Math.round(cx)]), W, H, R + 1);
     for (let p = 0; p < W * H; p++) {
-      if (wall[p] || outside[p] || opening[p]) continue;
+      if (outside[p] || opening[p]) continue;
       const i = p * 4;
-      // keep the anti-aliased edge of the purple, just back it with black
+      if (d[i + 3] === 255) continue;
+      // keep the anti-aliased edge of the purple, just back it with black (this includes the
+      // soft half-see-through edge of the purple around each square, so the video can't show through it)
       const a = d[i + 3] / 255;
       d[i] = d[i] * a; d[i + 1] = d[i + 1] * a; d[i + 2] = d[i + 2] * a; d[i + 3] = 255;
     }
