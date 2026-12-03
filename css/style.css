@@ -206,10 +206,19 @@ ul { list-style: none; margin: 0; padding: 0; }
   display: block;
   width: 100%;
   aspect-ratio: 640 / 877;
-  transition: transform .5s var(--ease), opacity .6s var(--ease);
+  transition: transform .5s var(--ease);
 }
-/* hidden until the border and the clip's first frame have both loaded (js/main.js), then they fade in together */
-.portal__frame:not(.is-ready) { opacity: 0; }
+/* The still (border + first frame in one image) covers the portal until the clip is really playing,
+   then fades out; the clip itself stays hidden until then, so nothing shows before the border */
+.portal__still {
+  position: absolute; inset: 0;
+  width: 100%; height: 100%;
+  pointer-events: none;
+  user-select: none;
+  transition: opacity .3s var(--ease);
+}
+.portal__frame.is-playing .portal__still { opacity: 0; }
+.portal__frame:not(.is-playing) .portal__video { opacity: 0; }
 .portal__frame:hover { transform: scale(1.02); }
 .portal__frame:focus-visible { outline: 2px dashed var(--purple); outline-offset: 8px; }
 .portal__window {

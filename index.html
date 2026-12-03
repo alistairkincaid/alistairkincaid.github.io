@@ -17,10 +17,10 @@
   <meta name="twitter:image" content="https://alistairkincaid.github.io/assets/img/link-preview.jpg">
   <link rel="icon" href="assets/img/favicon.svg?v=2" type="image/svg+xml">
   <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png?v=2">
-  <link rel="preload" href="assets/video/portal-clip.jpg" as="image">
+  <link rel="preload" href="assets/img/portal-start.jpg" as="image" fetchpriority="high">
   <link rel="preload" href="assets/img/portal-frame.png" as="image">
   <link rel="preload" href="assets/fonts/KodeMono-VariableFont_wght.ttf" as="font" type="font/ttf" crossorigin>
-  <link rel="stylesheet" href="css/style.css?v=20261204h">
+  <link rel="stylesheet" href="css/style.css?v=20261204k">
 </head>
 <body id="top">
 
@@ -73,10 +73,13 @@
         </svg>
         <button class="portal__frame" id="portalBtn" aria-label="Play showreel">
           <div class="portal__window">
-            <video class="portal__video" src="assets/video/portal-clip.mp4" poster="assets/video/portal-clip.jpg"
+            <video class="portal__video" src="assets/video/portal-clip.mp4"
                    autoplay muted loop playsinline preload="auto"></video>
             <span class="portal__shade" aria-hidden="true"></span>
           </div>
+          <!-- one image of the border with the clip's first frame inside: shows the instant the page
+               loads, then fades away once the clip is actually playing underneath (js/main.js) -->
+          <img class="portal__still" src="assets/img/portal-start.jpg" alt="" draggable="false" fetchpriority="high">
           <!-- play sits beneath the frame, so the checkered border covers it at the edges -->
           <span class="portal__play" aria-hidden="true">
             <span class="is-on"></span><span></span><span></span>
@@ -128,7 +131,7 @@
         <video class="reel__video" id="reelVideo" src="assets/video/reel-2026-cut4.mp4" data-portrait-src="assets/video/reel-2026-9x16-v2.mp4"
                playsinline preload="metadata"></video>
         <!-- copy of the portal clip, so the morph starts on the frame you clicked -->
-        <video class="reel__teaser" id="reelTeaser" src="assets/video/portal-clip.mp4" poster="assets/video/portal-clip.jpg"
+        <video class="reel__teaser" id="reelTeaser" src="assets/video/portal-clip.mp4"
                muted loop playsinline preload="auto"></video>
         <!-- click the video to pause: same 50% black wash as the portal hover + the static play button -->
         <button class="reel__toggle" id="reelToggle" aria-label="Pause showreel">
@@ -173,6 +176,6 @@
     </div>
   </div>
 
-  <script src="js/main.js?v=20261204h"></script>
+  <script src="js/main.js?v=20261204k"></script>
 </body>
 </html>

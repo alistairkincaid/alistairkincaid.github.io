@@ -902,33 +902,32 @@ clips.forEach(c => { if (c.pv) ahead.observe(c.box); });
   }
   // the resting portal is the sequence's first frame (assets/img/portal-frame.png): same treatment
   const portalArtImg = document.getElementById('portalArt');
-  // The portal stays hidden until its border (squares filled) and the clip's first-frame still
-  // are both ready, then fades in as one piece, so neither turns up before the other
-  let artDone, posterDone;
-  const artReady = new Promise(r => artDone = r);
-  const posterReady = new Promise(r => {
-    const src = portalVideo.getAttribute('poster');
-    if (!src) return r();
-    const im = new Image(); im.onload = im.onerror = () => r(); im.src = src;
-  });
-  const showPortal = () => portalBtn.classList.add('is-ready');
-  Promise.all([artReady, posterReady]).then(showPortal);
-  setTimeout(showPortal, 3000);   // never leave it hidden if something is slow or fails
+  // The page opens on one still image of the border with the clip's first frame inside (so they
+  // can't arrive separately); once the clip is actually playing, the still fades away to reveal it.
+  // If the clip can't autoplay (e.g. iPhone Low Power Mode), the still simply stays.
+  // (autoplay can start before this script runs, so it checks on 'playing' and on every time update)
+  const checkPlaying = () => {
+    if (portalVideo.paused || portalVideo.currentTime <= 0) return;
+    portalVideo.removeEventListener('playing', checkPlaying);
+    portalVideo.removeEventListener('timeupdate', checkPlaying);
+    portalBtn.classList.add('is-playing');
+  };
+  portalVideo.addEventListener('playing', checkPlaying);
+  portalVideo.addEventListener('timeupdate', checkPlaying);
+  checkPlaying();
   const fillPortalArt = () => setTimeout(() => {
     try {
       const { naturalWidth: W, naturalHeight: H } = portalArtImg;
       const filled = blackSquares(portalArtImg, W, H, W / 2, H * .55, Math.round(W / 150)).toDataURL('image/png');
-      portalArtImg.addEventListener('load', () => artDone(), { once: true });
       portalArtImg.src = filled;
-    } catch (e) { artDone(); /* keep the plain image */ }
+    } catch (e) { /* keep the plain image */ }
   }, 0);
   if (portalArtImg && !portalArtImg.src.startsWith('data:')) {
     if (portalArtImg.complete && portalArtImg.naturalWidth) fillPortalArt();
     else {
       portalArtImg.addEventListener('load', fillPortalArt, { once: true });
-      portalArtImg.addEventListener('error', () => artDone(), { once: true });
     }
-  } else artDone();
+  }
   if (document.readyState === 'complete') setTimeout(() => loadSeq(), 300); else window.addEventListener('load', () => setTimeout(() => loadSeq(), 300));
   portalBtn.addEventListener('pointerenter', () => loadSeq(), { once: true });
   // buffer the start of the reel once the page has settled, so on click it plays straight away
