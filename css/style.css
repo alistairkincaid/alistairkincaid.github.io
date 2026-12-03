@@ -1,0 +1,1079 @@
+@font-face {
+  font-family: "Kode Mono";
+  src: url("../assets/fonts/KodeMono-VariableFont_wght.ttf") format("truetype");
+  font-weight: 400 700;
+  font-display: swap;
+}
+
+:root {
+  --brown: #000;   /* was #442F10: everything that was brown is now black */
+  --purple: #7D6BD9;
+  --grey: #D9D9D9;
+  --black: #000;
+  --line: rgba(125, 107, 217, .45);   /* dimmed purple for rules on black */
+  --gutter: clamp(16px, 3.4vw, 48px);
+  --nav-size: clamp(13px, 1.35vw, 20px);
+  --ease: cubic-bezier(.22, .61, .36, 1);
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html, body { margin: 0; }
+
+body {
+  background: var(--brown);
+  color: var(--brown);
+  font-family: "Kode Mono", ui-monospace, monospace;
+  font-weight: 400;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+html:has(body.is-locked), body.is-locked { overflow: hidden; overscroll-behavior: none; }
+a { color: inherit; }
+button { font: inherit; color: inherit; background: none; border: 0; padding: 0; }
+
+/* Custom cursor: a small purple circle (assets/img/cursor.svg; the old checker square is cursor-square.svg), hotspot at its centre.
+   Links and buttons use it too (falling back to the hand pointer). The project titles on the
+   home page hide it instead, so their circle preview takes its place. */
+html { cursor: url("../assets/img/cursor.svg") 7 7, auto; }
+a, button { cursor: url("../assets/img/cursor.svg") 7 7, pointer; }
+ul { list-style: none; margin: 0; padding: 0; }
+
+/* ================= NAV ================= */
+.nav {
+  position: absolute;
+  inset: 0 0 auto 0;
+  z-index: 20;
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: start;
+  margin: 0 var(--gutter);
+  /* top gap to the letters matches the side gutters (.2em = space above the capitals) */
+  padding: calc(var(--gutter) - .2em) 0 clamp(12px, 1.4vw, 20px);
+  border-bottom: 1px solid var(--purple);
+  font-size: var(--nav-size);
+  color: var(--purple);
+  white-space: nowrap;
+}
+.nav a, .nav button { text-decoration: none; text-underline-offset: .2em; }
+.nav a:hover, .nav button:hover { text-decoration: underline; }
+.nav__home   { justify-self: start; }
+.nav__projects { justify-self: center; }
+.nav__about  { justify-self: end; }
+
+/* ================= MENU OVERLAY ================= */
+.menu {
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  /* solid grey at the top, then fading darker and slightly see-through, so the page shows faintly below */
+  background: linear-gradient(to bottom,
+    #D9D9D9 0%, #D9D9D9 38%,
+    rgba(190,190,190,.86) 70%,
+    rgba(132,132,132,.9) 100%);
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity .5s var(--ease), visibility 0s linear .5s;
+  overflow-y: auto;
+}
+.menu.is-open {
+  opacity: 1;
+  visibility: visible;
+  transition: opacity .5s var(--ease), visibility 0s;
+}
+.nav--menu { border-bottom: 0; }
+.nav--menu .nav__toggle { color: var(--purple); }
+/* phones only (see the 640px block): the two-line menu button and the sheet's close X */
+.nav__burger, .nav__close, .menu__rule { display: none; }
+.nav__burger { position: relative; width: 26px; height: 14px; align-self: center; }
+.nav__burger i { position: absolute; left: 0; right: 0; height: 1.5px; background: currentColor; }
+.nav__burger i:first-child { top: 2px; }
+.nav__burger i:last-child  { bottom: 2px; }
+.nav__close { width: 18px; height: 18px; line-height: 0; color: var(--purple); align-self: center; }
+.nav__close svg { width: 100%; height: 100%; overflow: visible; }
+.nav__close path { fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; }
+.nav__burger:focus-visible, .nav__close:focus-visible { outline: 2px dashed var(--purple); outline-offset: 6px; }
+.menu[data-active="projects"] .menu__col--projects .nav__toggle,
+.menu[data-active="about"]    .menu__col--about .nav__toggle { color: var(--brown); }
+
+/* Each column is only as wide as its label, so the labels sit exactly where they
+   do in the page nav; the dropdown content hangs below without shifting them. */
+.menu__col { position: relative; }
+.menu__col--projects { justify-self: center; }
+.menu__col--about    { justify-self: end; }
+.menu__col .nav__toggle { display: block; }
+.menu__panel { position: absolute; top: 100%; }
+.menu__list  { left: 0; }
+.menu__about { right: 0; width: max-content; }
+
+.menu__panel {
+  margin-top: 1.9em;
+  color: var(--brown);
+  opacity: 0;
+  transform: translateY(-6px);
+  transition: opacity .35s var(--ease), transform .35s var(--ease);
+  pointer-events: none;
+}
+.menu[data-active="projects"] [data-panel="projects"],
+.menu[data-active="about"]    [data-panel="about"] {
+  opacity: 1; transform: none; pointer-events: auto;
+  transition-delay: .15s;
+}
+.menu__list { line-height: 1.55; font-size: inherit; }   /* same size and spacing as the About paragraph */
+.menu__list a { text-decoration: none; }
+.menu__list a:hover { text-decoration: underline; }
+/* About: a narrow left-aligned column, then the links in a row under a black rule */
+.menu__about {
+  white-space: normal;
+  width: 34ch;
+  max-width: calc(100vw - var(--gutter) * 2);
+  margin-bottom: 0;
+  line-height: 1.55;
+  text-align: left;
+}
+.menu__about p { margin: 0; }
+.menu__about .menu__links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .4em 1.8em;
+  margin-top: 1.6em;
+  padding-top: 1em;
+  border-top: 1px solid #000;
+}
+.menu__links a { color: var(--purple); text-decoration: none; white-space: nowrap; }
+.menu__links a:hover, .menu__links a:focus-visible { text-decoration: underline; text-underline-offset: .2em; text-decoration-thickness: 1px; }
+
+/* About: project stills that fade in one by one behind the panel (js/main.js picks the order
+   and one of a handful of arrangements each time). Same rounded corners as the project media. */
+.menu__gallery {
+  position: absolute; inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+.menu__shot {
+  position: absolute;
+  margin: 0;
+  border: 1px solid #000;
+  border-radius: clamp(10px, 1.1vw, 18px);
+  overflow: hidden;
+  opacity: 0;
+  transform: translateY(14px) scale(.98);
+  transition: opacity 2.4s var(--ease), transform 3.2s var(--ease);   /* slow cross-fade, one still at a time */
+}
+.menu__shot.is-in { opacity: 1; transform: none; }
+.menu__shot video { display: block; width: 100%; height: 100%; object-fit: cover; }   /* box keeps the original still's shape */
+.menu__contact a:hover { color: var(--purple); }
+
+/* ================= SECTION 1 · PORTAL ================= */
+.hero {
+  position: relative;
+  min-height: 100vh;
+  min-height: 100svh;
+  display: grid;
+  place-items: center;
+  padding: calc(var(--nav-size) * 6) var(--gutter) 6vh;
+  background: var(--black);
+}
+.portal {
+  position: relative;
+  --portal-w: min(34vw, 46vh, 420px);
+  width: var(--portal-w);
+  /* room for the curved label above the arch, so the arch + label are centred together */
+  margin-top: calc(var(--portal-w) * .16);
+  min-width: 220px;
+  will-change: transform;
+}
+/* squarer windows (about as tall as wide, or taller): the width limit made the portal look
+   small, so it can take a bigger share of the width (the height and 420px caps still apply) */
+@media (max-aspect-ratio: 5 / 4) and (min-width: 641px) {
+  .portal { --portal-w: min(42vw, 46vh, 420px); }
+}
+.portal__label {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  pointer-events: none;
+}
+.portal__label text {
+  fill: var(--purple);
+  font-size: 44px;
+  letter-spacing: .02em;
+}
+.portal__frame {
+  position: relative;
+  display: block;
+  width: 100%;
+  aspect-ratio: 640 / 877;
+  transition: transform .5s var(--ease);
+}
+.portal__frame:hover { transform: scale(1.02); }
+.portal__frame:focus-visible { outline: 2px dashed var(--purple); outline-offset: 8px; }
+.portal__window {
+  position: absolute;
+  /* inner opening of the arch (tucks just under the drawn frame) = the first sequence
+     frame's opening × 0.78, matching the transition's first frame (js/main.js) */
+  inset: 7.3% 10.4% 7.8% 10%;
+  border-radius: 50% 50% 0 0 / 37% 37% 0 0;
+  overflow: hidden;
+  background: var(--grey);
+}
+.portal__video {
+  width: 100%; height: 100%;
+  object-fit: cover;
+  display: block;
+}
+.portal__art {
+  position: absolute; inset: 0;
+  width: 100%; height: 100%;
+  pointer-events: none;
+  user-select: none;
+}
+
+/* Hover: 50% black wash over the clip, and the play button fades in on top */
+.portal__shade {
+  position: absolute; inset: 0;
+  background: #000;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity .45s var(--ease);
+}
+/* Play button: three hand-drawn frames (assets/img/play/play-1…3.svg) that js/main.js cycles
+   through while it shows. The box is 143×145 (the largest frame) in the 640×877 portal art,
+   centred on the triangle's usual spot (320.5, 456.5); each frame sits centred in it at its
+   own drawn size. The drawings are used as masks, so they're filled with the site purple. */
+.portal__play {
+  position: absolute;
+  left: 38.906%;          /* 249 / 640 */
+  top: 43.786%;           /* 384 / 877 */
+  width: 22.344%;         /* 143 / 640 */
+  height: 16.534%;        /* 145 / 877 */
+  pointer-events: none;
+  filter: drop-shadow(0 6px 10px rgba(0, 0, 0, .2));   /* 20% shadow, follows the triangle's shape */
+  opacity: 0;
+  transition: opacity .45s var(--ease), transform .45s var(--ease);
+}
+.portal__play > span, .clip__play > span {
+  position: absolute;
+  left: 50%; top: 50%;
+  translate: -50% -50%;
+  background: var(--purple);
+  -webkit-mask: center / 100% 100% no-repeat;
+          mask: center / 100% 100% no-repeat;
+  display: none;
+}
+.portal__play > span.is-on, .clip__play > span.is-on { display: block; }
+.portal__play > span:nth-child(1), .clip__play > span:nth-child(1) { width: 89.510%; height: 94.483%; -webkit-mask-image: url("../assets/img/play/play-1.svg"); mask-image: url("../assets/img/play/play-1.svg"); }  /* 128×137 */
+.portal__play > span:nth-child(2), .clip__play > span:nth-child(2) { width: 100%;    height: 90.345%; -webkit-mask-image: url("../assets/img/play/play-2.svg"); mask-image: url("../assets/img/play/play-2.svg"); }  /* 143×131 */
+.portal__play > span:nth-child(3), .clip__play > span:nth-child(3) { width: 94.406%; height: 100%;    -webkit-mask-image: url("../assets/img/play/play-3.svg"); mask-image: url("../assets/img/play/play-3.svg"); }  /* 135×145 */
+/* Over the portal the play button becomes the cursor (js/main.js moves it): hide the real
+   cursor, and follow the pointer instantly while tracking, easing back to centre on leave */
+@media (hover: hover) and (pointer: fine) {
+  .portal__frame { cursor: none; }
+}
+.portal__frame.is-tracking .portal__play { transition: opacity .45s var(--ease), transform .22s cubic-bezier(.2, .7, .3, 1); }   /* a soft, slightly lagging follow */
+.portal__frame:hover .portal__shade,
+.portal__frame:focus-visible .portal__shade { opacity: .5; }
+.portal__frame:hover .portal__play,
+.portal__frame:focus-visible .portal__play { opacity: 1; }
+
+/* No hover on touch screens, so keep the play button visible as the cue to tap */
+@media (hover: none) {
+  .portal__play { opacity: 1; }
+}
+
+/* ================= SECTION 2 · PROJECTS ================= */
+.work {
+  position: relative;
+  min-height: 100vh;
+  min-height: 100svh;
+  display: grid;
+  place-items: center;
+  align-content: center;
+  gap: clamp(40px, 6.5vw, 100px);
+  background: var(--black);
+  color: var(--grey);
+  padding: clamp(56px, 8vw, 108px) calc(var(--gutter) * 2.2);
+  overflow: hidden;
+}
+
+.work__list {
+  position: relative;
+  z-index: 2;
+  text-align: center;
+  font-size: clamp(2.1rem, 6.6vw, 6rem);
+  line-height: 1.4;
+}
+.work__label {
+  margin: 0;
+  color: var(--purple);
+  font-size: var(--nav-size);
+}
+.work__list { margin: 0; padding: 0; list-style: none; }
+.work__list a { text-decoration: none; }   /* stays grey on hover; the glitch fragments follow this colour */
+/* "Nestlé - Binny" (home list, Projects menu, Previous / Next): the spaces either side of the dash at half their monospace width */
+.work__dash { word-spacing: -.5ch; }
+.work__list a:focus-visible { outline: 2px dashed currentColor; outline-offset: .12em; }
+
+/* Glitch hover: the checker overlay flicks between state-1 and state-2 (js/main.js).
+   The states are drawn 854×135 over the 11 letters of "Village app", so one tile is
+   6.6em × 1.043em (Kode Mono letters are .6em wide); it repeats for longer titles.
+   The drawings are a mask filled with the title colour, so they follow colour changes. */
+.work__list a { position: relative; display: inline-block; }
+.glitch-overlay {
+  position: absolute;
+  left: 0; width: 100%;
+  top: calc(50% - .56em);
+  height: 1.043em;
+  background: currentColor;
+  -webkit-mask: var(--glitch-offset, 0) 0 / 6.6em 1.043em repeat-x;
+          mask: var(--glitch-offset, 0) 0 / 6.6em 1.043em repeat-x;
+  visibility: hidden;
+  pointer-events: none;
+}
+.is-glitching .glitch-overlay { visibility: visible; }
+.glitch-overlay[data-state="1"] { -webkit-mask-image: url("../assets/img/glitch/state-1.svg"); mask-image: url("../assets/img/glitch/state-1.svg"); }
+.glitch-overlay[data-state="2"] { -webkit-mask-image: url("../assets/img/glitch/state-2.svg"); mask-image: url("../assets/img/glitch/state-2.svg"); }
+
+/* Project preview: a circle that replaces the cursor over a title. js/main.js keeps it centred
+   on the pointer. It grows out of the purple dot cursor: it starts dot-sized and purple, scales
+   up, and the project image fades in as it enlarges (and shrinks back to the dot on leaving). */
+.work__list a[data-preview] { cursor: none; }
+.preview {
+  position: fixed;
+  top: 0; left: 0;
+  z-index: 5;
+  width: clamp(110px, 13vw, 190px);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  border: 1px solid var(--purple);   /* purple stroke round the circle, same 1px as the rules */
+  background: var(--purple);
+  overflow: hidden;
+  pointer-events: none;
+  opacity: 0;
+  scale: .08;                        /* ≈ the 12px dot cursor */
+  transition: opacity .1s linear .25s, scale .3s var(--ease);
+}
+.preview.is-visible {
+  opacity: 1;
+  scale: 1;
+  transition: opacity 0s, scale .4s cubic-bezier(.34, 1.3, .64, 1);
+}
+.preview__img, .preview__video {
+  position: absolute; inset: 0;
+  width: 100%; height: 100%;
+  object-fit: cover;
+  display: block;
+  opacity: 0;
+  transition: opacity .15s var(--ease);
+}
+.preview__video { opacity: 0; transition: opacity .15s var(--ease); }
+.preview.is-visible .preview__img,
+.preview.is-visible.has-video .preview__video.is-active { opacity: 1; transition: opacity .25s var(--ease) .08s; }
+.preview.has-video .preview__img { opacity: 0; }
+
+/* ================= FOOTER ================= */
+.footer {
+  background: var(--purple);
+  color: var(--brown);
+  padding: clamp(64px, 10vw, 130px) var(--gutter) clamp(56px, 8vw, 110px) calc(var(--gutter) * 1.4);
+}
+.footer__title {
+  margin: 0 0 .9em;
+  color: var(--grey);
+  font-weight: 400;
+  font-size: clamp(2.4rem, 6.4vw, 5.6rem);
+  letter-spacing: .01em;
+}
+/* title + round button (back to top on home, back to home on project pages) */
+.footer__head { display: flex; justify-content: space-between; align-items: flex-start; gap: 2rem; }
+.footer__circle {
+  flex: none;
+  display: grid; place-items: center;
+  width: clamp(64px, 7vw, 110px);
+  aspect-ratio: 1;
+  border: 1px solid var(--purple);   /* same 1px purple as the project preview circle */
+  border-radius: 50%;
+  color: var(--purple);
+  font-size: clamp(1.4rem, 2.6vw, 2.4rem);
+  text-decoration: none;
+  transition: background .3s var(--ease), color .3s var(--ease), scale .4s cubic-bezier(.34, 1.3, .64, 1);
+}
+.footer__circle--home { font-size: var(--nav-size); }
+.footer__circle:hover { background: var(--purple); color: #000; scale: 1.06; }
+.footer__circle:focus-visible { outline: 2px dashed var(--purple); outline-offset: 6px; }
+.footer__circle-arrow { display: inline-block; transition: transform .3s var(--ease); }
+.footer__circle:hover .footer__circle-arrow { transform: translateY(-5px); }
+/* mouse only (js/main.js): around the circle the cursor hides and the circle follows it, sticky */
+.footer__zone { flex: none; display: grid; place-items: center; border-radius: 50%; cursor: none;
+                padding: clamp(14px, 1.5vw, 24px); margin: calc(clamp(14px, 1.5vw, 24px) * -1); }
+.footer__zone .footer__circle { cursor: none; will-change: transform; }
+.footer__zone.is-on .footer__circle { background: var(--purple); color: #000; scale: 1.06; }
+.footer__zone .footer__circle:hover .footer__circle-arrow { transform: none; }
+.footer__row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 1rem 2rem;
+}
+.footer__row p { margin: 0; }
+.footer__email { font-size: clamp(1rem, 2.4vw, 2rem); }
+.footer__email a { text-decoration: none; }
+.footer__addr { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: .18em; }   /* only the address is underlined, not the gap before the arrow */
+/* the arrow is part of the link (so it lights up with it on hover) but isn't underlined */
+.footer__arrow { display: inline-block; margin-left: .3em; text-decoration: none; }   /* a little closer than a full space */
+.footer__email a:hover { color: var(--grey); }
+.footer__insta { color: var(--grey); font-size: clamp(.8rem, 1.3vw, 1.05rem); }
+.footer__insta a { text-decoration: none; }
+.footer__insta a:hover { text-decoration: underline; }
+
+/* Home page on black: the footer goes black too, with a purple email */
+.page-home body { background: var(--black); }
+.page-home .nav:not(.nav--menu) { border-bottom-color: var(--line); }
+/* black footer on the home page and the project pages */
+.page-home .footer, .page-project .footer { position: relative; background: var(--black); color: var(--purple); }
+.page-home .footer__email a:hover, .page-project .footer__email a:hover { color: var(--grey); }
+/* thin dimmed-purple rules between the sections, inset like the nav line */
+.page-home .work::before,
+.page-home .footer::before {
+  content: "";
+  position: absolute;
+  top: 0; left: var(--gutter); right: var(--gutter);
+  border-top: 1px solid var(--line);
+}
+
+/* ================= PROJECT PAGES ================= */
+.page-project body { background: var(--grey); }
+/* project pages: black nav text and rule on the grey page */
+.page-project .nav:not(.nav--menu) { color: var(--black); border-bottom-color: var(--black); }
+.project {
+  --project-x: calc(var(--gutter) * 1.6);      /* content inset, a little in from the nav */
+  padding: clamp(140px, 15vw, 240px) var(--project-x) clamp(64px, 9vw, 140px);
+}
+/* two equal halves, shared with the write-up below: title + lead on the left,
+   info table + role paragraph on the right */
+.project__intro {
+  --halves-gap: clamp(24px, 4.6vw, 80px);
+  display: grid;
+  grid-template-columns: minmax(0, 1.75fr) minmax(0, 1fr);   /* wider left (title + lead), narrower right (info + role) */
+  column-gap: var(--halves-gap);
+  row-gap: 2.5rem;
+  align-items: start;
+  margin-bottom: clamp(48px, 9vw, 140px);
+}
+.project__lede { grid-column: 1; }
+.project__title {
+  margin: 0 0 .55em;
+  font-weight: 400;
+  font-size: clamp(2.6rem, 6.6vw, 6rem);
+  line-height: 1.4;
+}
+.project__summary {
+  margin: 0;
+  max-width: 21ch;
+  font-size: clamp(1.05rem, 2.6vw, 2.3rem);
+  line-height: 1.12;
+}
+.project__meta {
+  grid-column: 2;
+  margin: .6em 0 0;
+  font-size: var(--nav-size);
+}
+/* tidied table: black rules top and bottom, faint rules between rows, dimmed labels */
+.project__meta-row {
+  display: grid;
+  grid-template-columns: 30% 1fr;
+  gap: 1rem;
+  padding: 1em 0;
+  border-top: 1px solid rgba(0, 0, 0, .2);
+}
+.project__meta-row:first-child { border-top-color: #000; }
+.project__meta-row:last-child { border-bottom: 1px solid #000; }
+.project__meta dt { color: rgba(0, 0, 0, .5); }
+.project__meta dd { margin: 0; line-height: 1.4; }
+.project__meta a { color: var(--purple); text-decoration: none; white-space: nowrap; }   /* links stay on one line */
+.project__meta a:hover { text-decoration: underline; text-underline-offset: .2em; }
+
+/* write-up under the title: the first paragraph is a larger lead on the left, the role
+   paragraph sits at nav size on the right, lined up with the bottom of the lead */
+.project__body {
+  display: grid;
+  grid-template-columns: minmax(0, 1.75fr) minmax(0, 1fr);   /* wider left (title + lead), narrower right (info + role) */
+  column-gap: clamp(24px, 4.6vw, 80px);   /* same as .project__intro */
+  row-gap: 1.5em;
+  margin: 0 0 clamp(64px, 11vw, 170px);
+  font-size: var(--nav-size);   /* same size as the nav and the Role / Links text */
+  line-height: 1.5;
+}
+.project__body p { margin: 0; grid-column: 2; align-self: start; }   /* right half, tops lined up with the lead */
+.project__body p:first-child {
+  grid-column: 1;
+  font-size: clamp(1.15rem, 2vw, 1.9rem);
+  line-height: 1.3;
+}
+
+/* media column: full-width panels and side-by-side pairs, all 16:9 */
+/* ---- Media: a 12-column grid. Each .item picks its columns with --at (style="--at: 5 / -1"),
+   so the assets step left and right; one row gap everywhere keeps the spacing even. ---- */
+.project__media {
+  --rg: clamp(72px, 9vw, 150px);                       /* the one gap between assets */
+  --col: calc((100cqw - 11 * var(--gutter)) / 12);     /* one grid column, for exact placements */
+  container-type: inline-size;
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  column-gap: var(--gutter);
+  row-gap: var(--rg);
+}
+.item {
+  grid-column: var(--at, 1 / -1);
+  grid-row: var(--row, auto);   /* --row pins an item to its own row when it would otherwise sit beside the one before */
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  /* optional fine placement: --drop moves it down, --w / --js / --nudge size it and pull it
+     in from the right (used to keep one exact --rg gap beside a neighbour) */
+  margin: var(--drop, 0) var(--nudge, 0) 0 0;
+  width: var(--w, auto);
+  justify-self: var(--js, stretch);
+}
+/* caption above each asset: kind dimmed, title in black */
+.item__cap {
+  margin: 0 0 clamp(10px, 1vw, 16px);
+  font-size: var(--nav-size);
+  color: var(--black);
+}
+.item__cap span { color: rgba(0, 0, 0, .5); }
+.media {
+  position: relative;
+  margin: 0;
+  aspect-ratio: var(--ratio, 16 / 9);
+  border: 1px solid rgba(0, 0, 0, .22);
+  border-radius: clamp(10px, 1.1vw, 18px);
+  overflow: hidden;
+  background: #CFCFCF;
+}
+/* the shorter half of a side-by-side pair fills the height of its row */
+.item--fill .media { flex: 1; aspect-ratio: auto; }
+.media > video, .media > img {
+  position: absolute; inset: 0;
+  width: 100%; height: 100%;
+  object-fit: cover;
+  display: block;
+}
+.media > img { scale: var(--zoom, 1); }   /* --zoom on a .media enlarges stills with empty space around them */
+/* still-to-come media: labelled so it's obvious what goes where */
+.media--placeholder, .clip:not(.is-ready) {
+  display: grid;
+  place-items: center;
+  padding: 1rem;
+  text-align: center;
+}
+.media__label {
+  font-size: var(--nav-size);
+  color: rgba(0, 0, 0, .55);
+}
+
+/* ---- Video clips (js/main.js): a muted 5-second loop.
+   A small play button sits in the bottom-right corner; on hover the portal's 50% black wash comes
+   up and it cross-fades to a big play button in the centre (no movement, just a fade).
+   Click: the full video plays in place with the home page's player bar. ---- */
+.clip.is-ready { cursor: pointer; background: #000; }
+/* the play buttons size off the clip's width (cqw), so left/top offsets line up on both axes */
+.clip { container-type: inline-size; }
+.clip.is-ready .media__label { display: none; }
+.clip:focus-visible { outline: 2px dashed var(--purple); outline-offset: 4px; }
+.clip__shade {
+  position: absolute; inset: 0;
+  background: #000;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity .45s var(--ease);
+}
+.clip__play {
+  --w: clamp(44px, 6.5cqw, 110px);
+  --corner: calc(var(--w) * .45);   /* gap to the edges scales with the button, same on both sides */
+  position: absolute;
+  z-index: 1;
+  /* bottom-right corner (left/top, so the paused state can centre it) */
+  left: calc(100% - var(--corner) - var(--w) / 2);
+  top: calc(100% - var(--corner) - var(--w) * 145 / 143 / 2);
+  width: var(--w);
+  aspect-ratio: 143 / 145;
+  translate: -50% -50%;
+  pointer-events: none;
+  filter: drop-shadow(0 6px 10px rgba(0, 0, 0, .2));
+  transition: opacity .45s var(--ease);
+}
+/* the big centre one: hidden until hover / focus, or paused */
+.clip__play--centre {
+  --w: clamp(64px, 14cqw, 130px);
+  left: 50%; top: 50%;
+  opacity: 0;
+}
+/* tall 9:16 clips are narrow, so their centre button is 40% bigger */
+.clip[style*="--ratio: 9 / 16"] .clip__play--centre { --w: clamp(90px, 19.6cqw, 182px); }
+/* hover / keyboard focus on the preview, or paused: wash up, corner button out, centre button in */
+.clip.is-ready:not(.is-active):hover .clip__shade,
+.clip.is-ready:not(.is-active):focus-visible .clip__shade,
+.clip.is-paused .clip__shade { opacity: .5; }
+.clip.is-ready:not(.is-active):hover .clip__play--corner,
+.clip.is-ready:not(.is-active):focus-visible .clip__play--corner,
+.clip.is-active .clip__play--corner { opacity: 0; }
+.clip.is-ready:not(.is-active):hover .clip__play--centre,
+.clip.is-ready:not(.is-active):focus-visible .clip__play--centre,
+.clip.is-paused .clip__play--centre { opacity: 1; }
+.clip.is-active:not(.is-paused) .clip__play { opacity: 0; transition-duration: .9s; }
+.clip.is-active:not(.is-paused) .clip__shade { transition-duration: .9s; }
+/* the player bar: same as the reel's, inset for the smaller box */
+.clip .reel__bar {
+  padding: clamp(28px, 3vw, 48px) clamp(14px, 1.6vw, 24px) clamp(10px, 1.2vw, 18px);
+  cursor: default;
+}
+.clip:not(.is-active) .reel__bar { display: none; }
+.clip.show-bar .reel__bar,
+.clip.is-paused .reel__bar,
+.clip.is-scrubbing .reel__bar { opacity: 1; transform: none; pointer-events: auto; }
+.clip.is-scrubbing .reel__knob { scale: 1.2; }
+.reel__time--end { text-align: right; }
+/* YouTube stand-in, once clicked: fades in once loaded */
+.clip iframe { position: absolute; inset: 0; z-index: 3; width: 100%; height: 100%; border: 0; display: block; opacity: 0; transition: opacity .9s var(--ease); }
+.clip iframe.is-loaded { opacity: 1; }
+/* the full video fades in over the preview once it's playing (and back out when it ends) */
+.clip__full { opacity: 0; transition: opacity .9s var(--ease); }
+.clip.is-showing .clip__full { opacity: 1; }
+/* phones: one column, everything full width */
+@media (max-width: 640px) {
+  .project__media { grid-template-columns: minmax(0, 1fr); row-gap: clamp(44px, 12vw, 64px); }
+  .item { grid-column: 1 / -1; grid-row: auto; margin: 0; width: auto; justify-self: stretch; }
+  .item--fill .media { aspect-ratio: var(--ratio, 16 / 9); }
+}
+
+/* Previous / Next project: label over a big title; on hover the title turns purple with the
+   home page's checker flicker (js/main.js) and the arrow nudges outward */
+.project-nav {
+  --pn-size: clamp(1.8rem, 4.2vw, 3.8rem);
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 2rem 3rem;
+  flex-wrap: wrap;
+  margin-top: clamp(80px, 11vw, 170px);
+  /* black rule above, like the nav line, with even space above and below the links */
+  position: relative;
+  padding-top: clamp(64px, 9vw, 140px);   /* matches .project bottom padding, so the gap under the links is the same */
+}
+/* the rule runs out to the same edges as the nav line (the nav sits at the gutter, the content at --project-x) */
+.project-nav::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: calc(var(--gutter) - var(--project-x));
+  right: calc(var(--gutter) - var(--project-x));
+  border-top: 1px solid var(--black);
+}
+.project-nav__link { display: flex; flex-direction: column; align-items: flex-start; text-decoration: none; }
+.project-nav__label {
+  margin-bottom: .5em;
+  font-size: var(--nav-size);
+  transition: color .2s var(--ease);
+}
+/* the Previous label lines up with the title text, past the arrow (arrow + space = 1.2em of the title) */
+.project-nav__link--prev .project-nav__label { margin-left: calc(var(--pn-size) * 1.2); }
+.project-nav__title { font-size: var(--pn-size); line-height: 1.2; white-space: nowrap; transition: color .2s var(--ease); }
+.project-nav__name { position: relative; display: inline-block; }
+.project-nav__arrow { display: inline-block; transition: transform .35s var(--ease); }
+.project-nav__link:hover, .project-nav__link:focus-visible { color: var(--purple); }
+.project-nav__link--prev:hover .project-nav__arrow { transform: translateX(-8px); }
+.project-nav__link--next:hover .project-nav__arrow { transform: translateX(8px); }
+.project-nav__link:focus-visible { outline: 2px dashed var(--purple); outline-offset: 6px; }
+
+@media (max-width: 640px) {
+  .project__intro, .project__body { grid-template-columns: minmax(0, 1fr); }
+  .project__body p, .project__body p:first-child, .project__lede, .project__meta { grid-column: 1; }
+}
+
+/* ================= SHOWREEL WINDOW =================
+   Opening: the stage starts on the portal (arch window, portal frame) and grows into the
+   rectangle reel window centred on screen. js/main.js drives the morph with the Web
+   Animations API; these rules are the settled "open" state. */
+.reel {
+  /* sits over the hero and scrolls with the page (not fixed), so you can scroll on past it */
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 100vh;
+  height: 100svh;
+  z-index: 15;                 /* under the nav (20), so the nav stays visible above the reel */
+  /* see-through while the window grows, so it passes over the portal label; black once open */
+  background: transparent;
+  visibility: hidden;
+  pointer-events: none;
+}
+.reel.is-open { visibility: visible; pointer-events: auto; }
+.reel.is-settled { background: var(--black); transition: background-color .3s var(--ease); }
+.reel__stage {
+  position: absolute;
+  /* left/top/width/height are set by JS (sized to the viewport, 1655:995) */
+}
+.reel__window {
+  position: absolute;
+  /* inner opening of the reel frame, tucked just under the checker border */
+  /* = the last sequence frame's opening (assets/img/portal-seq/8.png) × 0.78, see js/main.js */
+  top: 5.69%; right: 3.67%; bottom: 5.77%; left: 3.59%;
+  overflow: hidden;
+  background: #000;
+  isolation: isolate;   /* keeps the player bar (and its gradient) underneath the frame art */
+}
+/* portrait screens: the 9:16 reel opening (assets/img/portal-seq-9x16/5.png × 0.78) */
+.reel.is-portrait .reel__window { top: 4.68%; right: 6.86%; bottom: 4.68%; left: 8.27%; }
+.reel__video, .reel__teaser {
+  position: absolute; inset: 0;
+  width: 100%; height: 100%;
+  object-fit: cover;
+  display: block;
+}
+.reel__teaser { opacity: 0; pointer-events: none; }
+.reel__toggle {
+  position: absolute; inset: 0;
+  width: 100%; height: 100%;
+  display: grid; place-items: center;
+}
+.reel__shade {
+  position: absolute; inset: 0;
+  background: #000;
+  opacity: 0;
+  transition: opacity .45s var(--ease);
+}
+.reel__play {
+  position: relative;
+  width: clamp(56px, 9%, 140px);
+  height: auto;
+  filter: drop-shadow(0 6px 10px rgba(0,0,0,.2));
+  opacity: 0;
+  transform: scale(.85);
+  transition: opacity .45s var(--ease), transform .45s var(--ease);
+}
+/* Player bar, along the bottom of the reel window */
+.reel__bar {
+  position: absolute;
+  left: 0; right: 0; bottom: 0;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  gap: clamp(10px, 1.4vw, 20px);
+  /* inset clear of the hand-drawn border, which wobbles in over the window edges */
+  padding: clamp(32px, 3.4vw, 56px) calc(2.6% + clamp(14px, 1.6vw, 26px)) calc(1.6% + clamp(12px, 1.4vw, 22px));
+  background: linear-gradient(to top, rgba(0, 0, 0, .55), transparent);
+  color: var(--purple);
+  font-size: var(--nav-size);
+  opacity: 0;
+  transform: translateY(10px);
+  pointer-events: none;
+  transition: opacity .3s var(--ease), transform .3s var(--ease);
+}
+.reel.show-bar .reel__bar,
+.reel.is-paused .reel__bar,
+.reel.is-scrubbing .reel__bar { opacity: 1; transform: none; pointer-events: auto; }
+.reel__time { flex: none; min-width: 4ch; font-variant-numeric: tabular-nums; }
+#reelDuration { text-align: right; }
+.reel__scrub {
+  --p: 0%;
+  position: relative;
+  flex: 1;
+  height: 22px;
+  touch-action: none;
+}
+.reel__scrub:focus-visible { outline: 2px dashed var(--purple); outline-offset: 4px; }
+/* clean line: faint for the whole length, solid for the part that's played */
+.reel__track, .reel__played {
+  position: absolute;
+  left: 0; right: 0; top: 50%;
+  height: 2px;
+  margin-top: -1px;
+  background: var(--purple);
+}
+.reel__track { opacity: .35; }
+.reel__played { clip-path: inset(-4px calc(100% - var(--p)) -4px 0); }
+.reel__knob {
+  position: absolute;
+  top: 50%; left: var(--p);
+  width: 10px; height: 22px;
+  translate: -50% -50%;
+  background: var(--purple);   /* clean rectangle thumb */
+  transition: scale .2s var(--ease);
+}
+.reel__scrub:hover .reel__knob, .reel.is-scrubbing .reel__knob { scale: 1.2; }
+
+.reel.is-paused .reel__shade { opacity: .5; }
+.reel.is-paused .reel__play  { opacity: 1; transform: none; }
+.reel__frame {
+  position: absolute; inset: 0;
+  width: 100%; height: 100%;
+  pointer-events: none;
+  user-select: none;
+}
+/* the hand-drawn border: one stacked <img> per sequence frame, only the current one visible */
+.reel__seq {
+  position: absolute; inset: 0;
+  pointer-events: none;
+  user-select: none;
+  display: none;
+  overflow: hidden;   /* the frames hang past the stage (transparent canvas); clip so phones don't widen the page */
+}
+.reel__seq.is-on { display: block; }
+.reel__seq > * { position: absolute; max-width: none; visibility: hidden; }
+/* Top strip: the same soft black gradient as the player bar, flipped, holding the close X.
+   Shows and hides together with the player bar. */
+.reel__top {
+  position: absolute;
+  left: 0; right: 0; top: 0;
+  z-index: 2;
+  display: flex;
+  justify-content: flex-end;
+  padding: calc(1.6% + clamp(12px, 1.4vw, 22px)) calc(2.6% + clamp(14px, 1.6vw, 26px)) clamp(32px, 3.4vw, 56px);
+  background: linear-gradient(to bottom, rgba(0, 0, 0, .55), transparent);
+  opacity: 0;
+  transform: translateY(-10px);
+  pointer-events: none;
+  transition: opacity .3s var(--ease), transform .3s var(--ease);
+}
+.reel.show-bar .reel__top,
+.reel.is-paused .reel__top,
+.reel__top:has(:focus-visible) { opacity: 1; transform: none; }
+.reel.show-bar .reel__close,
+.reel.is-paused .reel__close,
+.reel__close:focus-visible { pointer-events: auto; }
+.reel__close {
+  width: clamp(20px, 1.9vw, 30px);
+  aspect-ratio: 1;
+  line-height: 0;
+  color: var(--purple);
+  pointer-events: none;
+  transition: transform .3s var(--ease), color .2s var(--ease);
+}
+.reel__close svg { width: 100%; height: 100%; overflow: visible; }
+.reel__close path { fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; }
+.reel__close:hover { transform: rotate(90deg); color: var(--grey); }
+.reel__close:focus-visible { outline: 2px dashed var(--purple); outline-offset: 4px; }
+
+/* Volume, at the end of the player bar: a speaker plus a short line drawn like the scrub line */
+.reel__volume {
+  --p: 100%;
+  flex: none;
+  display: flex;
+  align-items: center;
+  gap: clamp(6px, .7vw, 10px);
+  margin-left: clamp(4px, .8vw, 14px);
+  align-self: stretch;
+  color: var(--purple);
+}
+.reel__speaker { width: 1.35em; height: 1.35em; line-height: 0; color: inherit; transition: color .2s var(--ease); }
+.reel__speaker:hover { color: var(--grey); }
+.reel__speaker svg { width: 100%; height: 100%; overflow: visible; }
+.speaker__body { fill: currentColor; }
+.speaker__wave {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  transition: opacity .2s var(--ease);
+}
+/* data-level: 0 = muted/very low (no waves), 1 = one wave, 2 = loud (both) */
+.reel__volume[data-level="0"] .speaker__wave,
+.reel__volume[data-level="1"] .speaker__wave--2 { opacity: 0; }
+.reel__speaker:focus-visible { outline: 2px dashed var(--purple); outline-offset: 4px; }
+
+/* the slider pops up above the speaker; it's the same line + thumb as the scrub bar,
+   just turned upright (so the thumb lies sideways). The padding bridges the gap so the
+   pointer can travel from the speaker up to it without it closing. */
+.reel__volpop {
+  position: absolute;
+  left: 50%; bottom: 100%;
+  width: 28px;
+  height: clamp(54px, 5.4vw, 78px);
+  padding-bottom: 10px;
+  box-sizing: content-box;
+  translate: -50% 0;
+  opacity: 0;
+  transform: translateY(6px);
+  pointer-events: none;
+  transition: opacity .25s var(--ease), transform .25s var(--ease);
+}
+.reel__volume { position: relative; }
+.reel__volume:hover .reel__volpop,
+.reel__volume:has(:focus-visible) .reel__volpop,
+.reel__volume.is-dragging .reel__volpop { opacity: 1; transform: none; pointer-events: auto; }
+.reel__vol {
+  position: absolute;
+  left: 50%; top: 50%;
+  width: clamp(54px, 5.4vw, 78px);
+  height: 22px;
+  margin-top: -5px;            /* centre within the pop (its 10px bridge sits below) */
+  translate: -50% -50%;
+  rotate: -90deg;              /* 0 at the bottom, full at the top */
+}
+/* native range on top (keyboard + screen readers), see-through apart from its thumb */
+.reel__slider {
+  -webkit-appearance: none;
+  appearance: none;
+  position: absolute; inset: 0;
+  width: 100%; height: 100%;
+  margin: 0;
+  background: none;
+  cursor: inherit;
+}
+.reel__slider:focus-visible { outline: 2px dashed var(--purple); outline-offset: 4px; }
+.reel__slider::-webkit-slider-runnable-track { height: 100%; background: none; }
+.reel__slider::-moz-range-track { height: 100%; background: none; }
+.reel__slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  width: 10px; height: 22px;
+  margin-top: 0;
+  border: 0; border-radius: 0;
+  background: var(--purple);
+  transition: scale .2s var(--ease);
+}
+.reel__slider::-moz-range-thumb {
+  width: 10px; height: 22px;
+  border: 0; border-radius: 0;
+  background: var(--purple);
+}
+.reel__vol:hover .reel__slider::-webkit-slider-thumb { scale: 1.2; }
+/* the line runs between the thumb centre at each end, so the filled part meets the thumb */
+.reel__vol .reel__track, .reel__vol .reel__played { left: 5px; right: 5px; }
+
+/* ================= SMALL SCREENS ================= */
+@media (max-width: 640px) {
+  /* Nav on phones: "Home" + a two-line menu button. The menu is one full sheet with
+     Projects / About as two tabs under the line; each tab gets the whole sheet. */
+  .nav:not(.nav--menu) .nav__projects,
+  .nav:not(.nav--menu) .nav__about { display: none; }
+  .nav__burger { display: block; grid-column: 3; justify-self: end; }
+  /* the sheet is nearly solid on phones, so the page behind never shows through the About text */
+  .menu { background: linear-gradient(to bottom, #D9D9D9 0%, #D9D9D9 45%, #CDCDCD 75%, #BDBDBD 100%); }
+  .nav--menu {
+    inset: 0;
+    grid-template-columns: auto auto 1fr;
+    grid-template-rows: auto auto 1fr;
+    align-items: start;
+    padding-bottom: calc(var(--gutter) * 1.5);
+    min-height: 100%;
+  }
+  .nav.nav--menu { row-gap: 0; column-gap: 0; }
+  /* "Home" a size up on phones (the nav text is 13px there), matching the Projects / About tabs */
+  .nav__home { font-size: clamp(1.1rem, 5.4vw, 1.4rem); }   /* same as the menu tabs */
+  .nav--menu > .nav__home { grid-column: 1 / 3; grid-row: 1; }
+  .nav--menu .nav__close { display: block; grid-column: 3; grid-row: 1; justify-self: end; }
+  /* the columns step aside so the two tabs share a row and the two panels share the space below */
+  .menu__col { display: contents; }
+  /* the line sits exactly where the closed nav line does (same gap under "Home") */
+  .menu__rule { display: block; grid-column: 1 / -1; grid-row: 2; border-top: 1px solid #000;
+                margin-top: clamp(12px, 1.4vw, 20px); }
+  .nav--menu .nav__toggle {
+    grid-row: 2; align-self: start;
+    margin-top: calc(clamp(12px, 1.4vw, 20px) + 1.1em);
+    padding-bottom: .15em;
+    font-size: clamp(1.1rem, 5.4vw, 1.4rem);
+    color: rgba(0, 0, 0, .35);
+    border-bottom: 1px solid transparent;
+    transition: color .3s var(--ease), border-color .3s var(--ease);
+  }
+  .nav--menu .nav__toggle:hover { text-decoration: none; }
+  .menu__col--projects .nav__toggle { grid-column: 1; margin-right: 1.1em; }
+  .menu__col--about .nav__toggle    { grid-column: 2; }
+  .menu[data-active="projects"] .menu__col--projects .nav__toggle,
+  .menu[data-active="about"]    .menu__col--about .nav__toggle { color: #000; border-bottom-color: #000; }
+  .menu__panel { position: static; grid-column: 1 / -1; grid-row: 3; margin-top: 28px; }
+  .menu__list { font-size: clamp(1.9rem, 9vw, 2.4rem); line-height: 1.25; }
+  .menu__about { width: auto; font-size: clamp(1rem, 4.6vw, 1.2rem); }
+  .portal { --portal-w: min(68vw, 52vh); }
+  /* phones: the hero and the project list size to what's in them (on a tall phone a full
+     screen each left big empty bands above the portal and between the two) */
+  .hero { min-height: 0; padding: calc(var(--nav-size) * 7 + 96px) var(--gutter) 160px; }
+  .work { min-height: 0; padding-top: 112px; padding-bottom: 112px; }
+  .nav { gap: 1rem; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { transition-duration: .01ms !important; }
+}
+
+/* ================= TOUCH SCREENS ================= */
+@media (hover: none) {
+  /* phones can't set a web page's volume, so the speaker just mutes / unmutes */
+  .reel__volpop { display: none; }
+  /* a taller strip to catch a thumb on the scrub line (the line itself looks the same) */
+  .reel__scrub { height: 40px; margin: -9px 0; }
+  .reel__speaker { width: 1.6em; height: 1.6em; }
+}
+
+/* home page on touch screens: plain links, no circle preview or checker flicker (js/main.js) */
+.work--touch .preview, .work--touch .glitch-overlay { display: none; }
+
+/* closing the menu: the panel text goes out the way it came in (fade + lift) while the sheet fades */
+.menu.is-closing[data-active] .menu__panel {
+  opacity: 0; transform: translateY(-6px); pointer-events: none;
+  transition: opacity .5s var(--ease), transform .5s var(--ease);
+  transition-delay: 0s;
+}
+
+/* Previous / Next on phones: both blocks on one left edge, the arrows move into the small
+   labels ("← Previous", "Next →") and the titles stand on their own */
+@media (max-width: 640px) {
+  .project-nav { flex-direction: column; align-items: flex-start; gap: 30px; }
+  .project-nav__link--prev .project-nav__label { margin-left: 0; }
+  .project-nav__label { margin-bottom: .35em; color: rgba(0, 0, 0, .55); }
+  .project-nav__link:hover .project-nav__label, .project-nav__link:focus-visible .project-nav__label { color: inherit; }
+  .project-nav__word, .project-nav__title .project-nav__arrow { display: none; }
+  .project-nav__link--prev .project-nav__label::before { content: "← "; }
+  .project-nav__link--next .project-nav__label::after { content: " →"; }
+}
+
+/* full-screen button at the end of a clip's bar (every screen size) */
+.reel__fs { display: block; flex: none; width: 1.35em; height: 1.35em; line-height: 0; color: inherit; transition: color .2s var(--ease); }
+.reel__fs:hover { color: var(--grey); }
+.reel__fs svg { width: 100%; height: 100%; overflow: visible; }
+.reel__fs path { fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.reel__fs:focus-visible { outline: 2px dashed var(--purple); outline-offset: 4px; }
+@media (hover: none) { .clip .reel__fs { width: 1.6em; height: 1.6em; } }
+/* ---- Lightbox (js/main.js): the full-screen button lifts the clip out of the page, big and
+   centred over see-through black, with a purple close X ---- */
+.lightbox {
+  position: fixed; inset: 0; z-index: 60;
+  display: grid; place-items: center;
+  padding: clamp(56px, 7vh, 90px) var(--gutter);
+  background: rgba(0, 0, 0, .78);
+  -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px);
+  opacity: 0; visibility: hidden; pointer-events: none;
+  transition: opacity .45s var(--ease), visibility 0s linear .45s;
+}
+.lightbox.is-open { opacity: 1; visibility: visible; pointer-events: auto; transition: opacity .45s var(--ease), visibility 0s; }
+.lightbox .clip.is-lit {
+  width: min(100%, calc((100vh - 2 * clamp(56px, 7vh, 90px)) * var(--ratio, 16 / 9)));
+  border: 1px solid rgba(255, 255, 255, .14);   /* a faint edge so the box reads on the black */
+  border-radius: clamp(14px, 1.5vw, 24px);
+}
+.lightbox__close {
+  position: absolute; top: calc(var(--gutter) - .2em); right: var(--gutter);
+  width: 22px; height: 22px; line-height: 0; color: var(--purple);
+  transition: color .2s var(--ease), rotate .3s var(--ease);
+}
+.lightbox__close:hover { rotate: 90deg; color: var(--grey); }
+.lightbox__close svg { width: 100%; height: 100%; overflow: visible; }
+.lightbox__close path { fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; }
+.lightbox__close:focus-visible { outline: 2px dashed var(--purple); outline-offset: 6px; }
+.lightbox__spacer { border-radius: clamp(10px, 1.1vw, 18px); }
+html.is-lightbox { overflow: hidden; }
+
+/* Touch screens: the small links and buttons get an invisible, bigger tap area (about 44px,
+   the size a fingertip needs) without changing how anything looks */
+@media (hover: none) {
+  .nav__home, .nav__burger, .nav__close, .nav--menu .nav__toggle,
+  .menu__links a, .footer__email a, .footer__insta a, dd a,
+  .reel__speaker, .reel__fs { position: relative; }
+  .nav__home::after, .nav__burger::after, .nav__close::after, .nav--menu .nav__toggle::after,
+  .menu__links a::after, .footer__email a::after, .footer__insta a::after, dd a::after,
+  .reel__speaker::after, .reel__fs::after { content: ""; position: absolute; inset: -12px -8px; }
+  .nav__burger::after, .nav__close::after { inset: -15px; }
+}

@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="en" class="page-project">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Nestlé-Binny · Alistair Kincaid</title>
+  <meta name="description" content="“Binny the Binfluencer”, an animated Nestlé campaign about food waste and date-label confusion.">
+  <!-- link preview (iMessage, Slack, LinkedIn…). once hosted, put the full https:// address in front of the image paths -->
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Nestlé-Binny · Alistair Kincaid">
+  <meta property="og:description" content="“Binny the Binfluencer”, an animated Nestlé campaign about food waste and date-label confusion.">
+  <meta property="og:image" content="../assets/img/link-preview.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="The checkered portal from Alistair Kincaid's portfolio, with the Northern Bass clip inside">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="../assets/img/link-preview.jpg">
+  <link rel="icon" href="../assets/img/favicon.svg?v=2" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="../assets/img/apple-touch-icon.png?v=2">
+  <link rel="preload" href="../assets/fonts/KodeMono-VariableFont_wght.ttf" as="font" type="font/ttf" crossorigin>
+  <link rel="stylesheet" href="../css/style.css?v=20261204b">
+</head>
+<body>
+
+  <!-- ============ NAV ============ -->
+  <header class="nav" id="nav">
+    <a class="nav__home" href="../index.html">Home</a>
+    <button class="nav__toggle nav__projects" data-menu="projects" aria-expanded="false" aria-controls="menu">Projects</button>
+    <button class="nav__toggle nav__about" data-menu="about" aria-expanded="false" aria-controls="menu">About</button>
+    <!-- phones: one menu button instead of Projects / About (css: max-width 640px) -->
+    <button class="nav__burger" data-menu="mobile" aria-expanded="false" aria-controls="menu" aria-label="Menu"><i></i><i></i></button>
+  </header>
+
+  <!-- Full-screen drop-down menu -->
+  <div class="menu" id="menu" aria-hidden="true">
+    <div class="nav nav--menu">
+      <a class="nav__home" href="../index.html">Home</a>
+      <button class="nav__close" data-menu="mobile" aria-label="Close menu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4L20 20M20 4L4 20"/></svg></button>
+      <span class="menu__rule" aria-hidden="true"></span>
+      <div class="menu__col menu__col--projects">
+        <button class="nav__toggle nav__projects" data-menu="projects">Projects</button>
+        <ul class="menu__list menu__panel" data-panel="projects">
+          <li><a href="village-app.html">Village app</a></li>
+          <li><a href="northern-bass.html">Northern Bass</a></li>
+          <li><a href="mattr.html">MATTR</a></li>
+          <li><a href="nestle-binny.html" aria-current="page">Nestlé<span class="work__dash"> - </span>Binny</a></li>
+          <li><a href="recommend.html">recommend</a></li>
+          <li><a href="macbeth.html">Macbeth</a></li>
+        </ul>
+      </div>
+      <div class="menu__col menu__col--about">
+        <button class="nav__toggle nav__about" data-menu="about">About</button>
+        <div class="menu__about menu__panel" data-panel="about">
+          <p>G’day! I’m Alistair a Motion Designer who loves dabbling in all sorts of creative mediums to help brands turn ideas into engaging stories, experiences and products.</p>
+          <p class="menu__links">
+            <a href="mailto:alistairkincaid@gmail.com" aria-label="Email alistairkincaid@gmail.com">Email <span aria-hidden="true">↗</span></a>
+            <a href="https://www.instagram.com/schmutz_studios/" target="_blank" rel="noopener" aria-label="Instagram @schmutz_studios">Instagram <span aria-hidden="true">↗</span></a>
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <main class="project">
+    <!-- ============ INTRO ============ -->
+    <header class="project__intro">
+      <div class="project__lede">
+        <h1 class="project__title">Nestlé<br>Binny</h1>
+      </div>
+      <dl class="project__meta">
+        <div class="project__meta-row">
+          <dt>Role</dt>
+          <dd>Story&nbsp;· Character&nbsp;Design&nbsp;· Motion&nbsp;· Editing&nbsp;· Ai</dd>
+        </div>
+        <div class="project__meta-row">
+          <dt>Year</dt>
+          <dd>2026</dd>
+        </div>
+        <div class="project__meta-row">
+          <dt>Studio</dt>
+          <dd><a href="https://www.popthat.nz/" target="_blank" rel="noopener">Pop That <span aria-hidden="true">↗</span></a></dd>
+        </div>
+      </dl>
+    </header>
+
+    <!-- write-up: lead paragraph, then the role paragraph -->
+    <div class="project__body">
+        <p>“Binny the Binfluencer” is an animated campaign for Nestlé, designed to raise awareness around food waste and date-label confusion.</p>
+        <p>Working with the Pop That team, I helped shape the narrative, campaign angle, storyboards and character design. The campaign’s visual approach used AI as a special-effects tool alongside live-action footage. Once the team had filmed each scene, I built a workflow that generated Binny’s animation from start and end frames, which we then spliced seamlessly into the live-action shots.</p>
+    </div>
+<!-- ============ MEDIA ============
+     Each .item sits on a 12-column grid: --at picks its columns (1 / -1 = full width,
+     5 / -1 = the right two-thirds …) and --ratio the box shape (16 / 9 if left out).
+     On phones everything stacks into one column.
+     Video clips (.clip), js/main.js:
+       data-preview = the 5-second loop (muted, plays in view)
+       data-src     = the full video, played in place with the player bar
+       data-youtube = stand-in until those files are in: shows the YouTube thumbnail and
+                      plays the YouTube video in the box when clicked
+     .item--fill = fills the height of its row (the shorter half of a side-by-side pair) -->
+<div class="project__media">
+      <figure class="item" style="--at: 1 / -1">
+        <figcaption class="item__cap"><span>Campaign ad</span> · Binny vs. Broccoli</figcaption>
+        <div class="media clip" data-title="Binny the Binfluencer – Broccoli" data-youtube="" data-preview="../assets/video/nestle-binny/broccoli-preview.mp4" data-src="../assets/video/nestle-binny/broccoli.mp4"><span class="media__label">Video · Binny the Binfluencer – Broccoli</span></div>
+      </figure>
+
+      <figure class="item" style="--at: 1 / 6">
+        <figcaption class="item__cap"><span>Campaign ad</span> · Binny Goes Bananas</figcaption>
+        <div class="media clip" style="--ratio: 9 / 16" data-title="Nestlé – Binny the Binfluencer – Banana" data-youtube="I9ziKQzfLkQ" data-preview="../assets/video/nestle-binny/banana-preview.mp4" data-src="../assets/video/nestle-binny/banana.mp4"><span class="media__label">Video · Nestlé – Binny the Binfluencer – Banana</span></div>
+      </figure>
+
+      <!-- hidden for now: Behind the scenes (remove the comment marks to show it again)
+      <figure class="item" style="--at: 5 / -1">
+        <figcaption class="item__cap"><span>Motion</span> · Behind the scenes</figcaption>
+        <div class="media" style="--ratio: 3456 / 2018"><video data-src="../assets/video/nestle-binny/behind-the-scenes.mp4" muted loop playsinline preload="none" aria-label="Binny the Binfluencer, behind the scenes"></video></div>
+      </figure>
+      -->
+    </div>
+  <!-- ============ PREVIOUS / NEXT ============ -->
+  <nav class="project-nav" aria-label="More projects">
+    <a class="project-nav__link project-nav__link--prev" href="mattr.html">
+      <span class="project-nav__label">Previous<span class="project-nav__word"> Project</span></span>
+      <span class="project-nav__title"><span class="project-nav__arrow" aria-hidden="true">←</span> <span class="project-nav__name" data-glitch>MATTR</span></span>
+    </a>
+    <a class="project-nav__link project-nav__link--next" href="recommend.html">
+      <span class="project-nav__label">Next<span class="project-nav__word"> Project</span></span>
+      <span class="project-nav__title"><span class="project-nav__name" data-glitch>recommend</span> <span class="project-nav__arrow" aria-hidden="true">→</span></span>
+    </a>
+  </nav>
+  </main>
+
+  <!-- ============ FOOTER ============ -->
+  <footer class="footer">
+    <div class="footer__head">
+      <h2 class="footer__title">Lets chin wag.</h2>
+      <a class="footer__circle footer__circle--home" href="../index.html">Home</a>
+    </div>
+    <div class="footer__row">
+      <p class="footer__email">Email: <a href="mailto:alistairkincaid@gmail.com"><span class="footer__addr">alistairkincaid@gmail.com</span><span class="footer__arrow" aria-hidden="true">↗</span></a></p>
+      <p class="footer__insta">Instagram: <a href="https://www.instagram.com/schmutz_studios/" target="_blank" rel="noopener">@schmutz_studios</a></p>
+    </div>
+  </footer>
+
+  <script src="../js/main.js?v=20261204b"></script>
+</body>
+</html>

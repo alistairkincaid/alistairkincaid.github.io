@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="en" class="page-project">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>MATTR · Alistair Kincaid</title>
+  <meta name="description" content="Video content translating MATTR’s digital identity technology into engaging, accessible stories.">
+  <!-- link preview (iMessage, Slack, LinkedIn…). once hosted, put the full https:// address in front of the image paths -->
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="MATTR · Alistair Kincaid">
+  <meta property="og:description" content="Video content translating MATTR’s digital identity technology into engaging, accessible stories.">
+  <meta property="og:image" content="../assets/img/link-preview.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="The checkered portal from Alistair Kincaid's portfolio, with the Northern Bass clip inside">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="../assets/img/link-preview.jpg">
+  <link rel="icon" href="../assets/img/favicon.svg?v=2" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="../assets/img/apple-touch-icon.png?v=2">
+  <link rel="preload" href="../assets/fonts/KodeMono-VariableFont_wght.ttf" as="font" type="font/ttf" crossorigin>
+  <link rel="stylesheet" href="../css/style.css?v=20261204b">
+</head>
+<body>
+
+  <!-- ============ NAV ============ -->
+  <header class="nav" id="nav">
+    <a class="nav__home" href="../index.html">Home</a>
+    <button class="nav__toggle nav__projects" data-menu="projects" aria-expanded="false" aria-controls="menu">Projects</button>
+    <button class="nav__toggle nav__about" data-menu="about" aria-expanded="false" aria-controls="menu">About</button>
+    <!-- phones: one menu button instead of Projects / About (css: max-width 640px) -->
+    <button class="nav__burger" data-menu="mobile" aria-expanded="false" aria-controls="menu" aria-label="Menu"><i></i><i></i></button>
+  </header>
+
+  <!-- Full-screen drop-down menu -->
+  <div class="menu" id="menu" aria-hidden="true">
+    <div class="nav nav--menu">
+      <a class="nav__home" href="../index.html">Home</a>
+      <button class="nav__close" data-menu="mobile" aria-label="Close menu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4L20 20M20 4L4 20"/></svg></button>
+      <span class="menu__rule" aria-hidden="true"></span>
+      <div class="menu__col menu__col--projects">
+        <button class="nav__toggle nav__projects" data-menu="projects">Projects</button>
+        <ul class="menu__list menu__panel" data-panel="projects">
+          <li><a href="village-app.html">Village app</a></li>
+          <li><a href="northern-bass.html">Northern Bass</a></li>
+          <li><a href="mattr.html" aria-current="page">MATTR</a></li>
+          <li><a href="nestle-binny.html">Nestlé<span class="work__dash"> - </span>Binny</a></li>
+          <li><a href="recommend.html">recommend</a></li>
+          <li><a href="macbeth.html">Macbeth</a></li>
+        </ul>
+      </div>
+      <div class="menu__col menu__col--about">
+        <button class="nav__toggle nav__about" data-menu="about">About</button>
+        <div class="menu__about menu__panel" data-panel="about">
+          <p>G’day! I’m Alistair a Motion Designer who loves dabbling in all sorts of creative mediums to help brands turn ideas into engaging stories, experiences and products.</p>
+          <p class="menu__links">
+            <a href="mailto:alistairkincaid@gmail.com" aria-label="Email alistairkincaid@gmail.com">Email <span aria-hidden="true">↗</span></a>
+            <a href="https://www.instagram.com/schmutz_studios/" target="_blank" rel="noopener" aria-label="Instagram @schmutz_studios">Instagram <span aria-hidden="true">↗</span></a>
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <main class="project">
+    <!-- ============ INTRO ============ -->
+    <header class="project__intro">
+      <div class="project__lede">
+        <h1 class="project__title">MATTR</h1>
+      </div>
+      <dl class="project__meta">
+        <div class="project__meta-row">
+          <dt>Role</dt>
+          <dd>Brand&nbsp;· Motion&nbsp;· UI/UX&nbsp;· Editing&nbsp;· Videography</dd>
+        </div>
+        <div class="project__meta-row">
+          <dt>Year</dt>
+          <dd>2020&nbsp;–&nbsp;Present</dd>
+        </div>
+        <div class="project__meta-row">
+          <dt>Company</dt>
+          <dd><a href="https://mattr.global/" target="_blank" rel="noopener">MATTR <span aria-hidden="true">↗</span></a></dd>
+        </div>
+          <div class="project__meta-row">
+            <dt>Links</dt>
+            <dd><a href="https://www.youtube.com/@MATTRglobal" target="_blank" rel="noopener">youtube/MATTRglobal <span aria-hidden="true">↗</span></a></dd>
+          </div>
+      </dl>
+    </header>
+
+    <!-- write-up: lead paragraph, then the role paragraph -->
+    <div class="project__body">
+        <p>MATTR delivers innovative, next-generation solutions to the age-old challenge of identity management in an increasingly digital world. With a focus on emerging technologies, particularly digital credentials.</p>
+        <p>Our role was to translate complex technical concepts into engaging, accessible video content that informs, educates and brings these innovations to life.</p>
+    </div>
+<!-- ============ MEDIA ============
+     Each .item sits on a 12-column grid: --at picks its columns (1 / -1 = full width,
+     5 / -1 = the right two-thirds …) and --ratio the box shape (16 / 9 if left out).
+     On phones everything stacks into one column.
+     Video clips (.clip), js/main.js:
+       data-preview = the 5-second loop (muted, plays in view)
+       data-src     = the full video, played in place with the player bar
+       data-youtube = stand-in until those files are in: shows the YouTube thumbnail and
+                      plays the YouTube video in the box when clicked
+     .item--fill = fills the height of its row (the shorter half of a side-by-side pair) -->
+<div class="project__media">
+      <figure class="item" style="--at: 1 / -1">
+        <figcaption class="item__cap"><span>Explainer</span> · Digital ID Acceptance for Banking</figcaption>
+        <div class="media clip" data-title="Digital ID Acceptance for Banking | MATTR" data-youtube="R80dI-JMWQs" data-preview="../assets/video/mattr/digital-id-banking-preview.mp4" data-src="../assets/video/mattr/digital-id-banking.mp4"><span class="media__label">Video · Digital ID Acceptance for Banking | MATTR</span></div>
+      </figure>
+
+      <figure class="item" style="--at: 5 / -1">
+        <figcaption class="item__cap"><span>Brand</span> · Intro title sequence</figcaption>
+        <div class="media clip" data-title="MATTR intro title sequence" data-youtube="" data-preview="../assets/video/mattr/intro-preview.mp4" data-src="../assets/video/mattr/intro.mp4"><span class="media__label">Video · MATTR intro title sequence</span></div>
+      </figure>
+
+      <figure class="item" style="--at: 1 / -1">
+        <figcaption class="item__cap"><span>Explainer</span> · Trust rails for the future of digital interactions</figcaption>
+        <div class="media clip" data-title="Trust rails for the future of digital interactions | MATTR" data-youtube="pKIC5Q-sBPw" data-preview="../assets/video/mattr/trust-rails-preview.mp4" data-src="../assets/video/mattr/trust-rails.mp4"><span class="media__label">Video · Trust rails for the future of digital interactions | MATTR</span></div>
+      </figure>
+
+      <figure class="item" style="--at: 1 / 9">
+        <figcaption class="item__cap"><span>Explainer</span> · Credential revocation feature</figcaption>
+        <div class="media clip" data-title="Credential revocation feature" data-youtube="YNjAj0sKGn8" data-preview="../assets/video/mattr/credential-revocation-preview.mp4" data-src="../assets/video/mattr/credential-revocation.mp4"><span class="media__label">Video · Credential revocation feature</span></div>
+      </figure>
+
+      <figure class="item" style="--at: 5 / -1">
+        <figcaption class="item__cap"><span>Explainer</span> · Wagering platform verification</figcaption>
+        <div class="media clip" data-title="Wagering platform verification | Capability demo" data-youtube="-2IU8rmYaHc" data-preview="../assets/video/mattr/wagering-preview.mp4" data-src="../assets/video/mattr/wagering.mp4"><span class="media__label">Video · Wagering platform verification | Capability demo</span></div>
+      </figure>
+    </div>
+  <!-- ============ PREVIOUS / NEXT ============ -->
+  <nav class="project-nav" aria-label="More projects">
+    <a class="project-nav__link project-nav__link--prev" href="northern-bass.html">
+      <span class="project-nav__label">Previous<span class="project-nav__word"> Project</span></span>
+      <span class="project-nav__title"><span class="project-nav__arrow" aria-hidden="true">←</span> <span class="project-nav__name" data-glitch>Northern Bass</span></span>
+    </a>
+    <a class="project-nav__link project-nav__link--next" href="nestle-binny.html">
+      <span class="project-nav__label">Next<span class="project-nav__word"> Project</span></span>
+      <span class="project-nav__title"><span class="project-nav__name" data-glitch>Nestlé<span class="work__dash"> - </span>Binny</span> <span class="project-nav__arrow" aria-hidden="true">→</span></span>
+    </a>
+  </nav>
+  </main>
+
+  <!-- ============ FOOTER ============ -->
+  <footer class="footer">
+    <div class="footer__head">
+      <h2 class="footer__title">Lets chin wag.</h2>
+      <a class="footer__circle footer__circle--home" href="../index.html">Home</a>
+    </div>
+    <div class="footer__row">
+      <p class="footer__email">Email: <a href="mailto:alistairkincaid@gmail.com"><span class="footer__addr">alistairkincaid@gmail.com</span><span class="footer__arrow" aria-hidden="true">↗</span></a></p>
+      <p class="footer__insta">Instagram: <a href="https://www.instagram.com/schmutz_studios/" target="_blank" rel="noopener">@schmutz_studios</a></p>
+    </div>
+  </footer>
+
+  <script src="../js/main.js?v=20261204b"></script>
+</body>
+</html>

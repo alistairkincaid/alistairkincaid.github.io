@@ -1,0 +1,176 @@
+<!doctype html>
+<html lang="en" class="page-home">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Alistair Kincaid • Visual Designer</title>
+  <meta name="description" content="Portfolio of Alistair Kincaid, visual designer.">
+  <!-- link preview (iMessage, Slack, LinkedIn…). once hosted, put the full https:// address in front of the image paths -->
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Alistair Kincaid • Visual Designer">
+  <meta property="og:description" content="Portfolio of Alistair Kincaid, visual designer.">
+  <meta property="og:image" content="assets/img/link-preview.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="The checkered portal from Alistair Kincaid's portfolio, with the Northern Bass clip inside">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="assets/img/link-preview.jpg">
+  <link rel="icon" href="assets/img/favicon.svg?v=2" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png?v=2">
+  <link rel="preload" href="assets/fonts/KodeMono-VariableFont_wght.ttf" as="font" type="font/ttf" crossorigin>
+  <link rel="stylesheet" href="css/style.css?v=20261204b">
+</head>
+<body id="top">
+
+  <!-- ============ NAV ============ -->
+  <header class="nav" id="nav">
+    <a class="nav__home" href="index.html">Home</a>
+    <button class="nav__toggle nav__projects" data-menu="projects" aria-expanded="false" aria-controls="menu">Projects</button>
+    <button class="nav__toggle nav__about" data-menu="about" aria-expanded="false" aria-controls="menu">About</button>
+    <!-- phones: one menu button instead of Projects / About (css: max-width 640px) -->
+    <button class="nav__burger" data-menu="mobile" aria-expanded="false" aria-controls="menu" aria-label="Menu"><i></i><i></i></button>
+  </header>
+
+  <!-- Full-screen drop-down menu -->
+  <div class="menu" id="menu" aria-hidden="true">
+    <div class="nav nav--menu">
+      <a class="nav__home" href="index.html">Home</a>
+      <button class="nav__close" data-menu="mobile" aria-label="Close menu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4L20 20M20 4L4 20"/></svg></button>
+      <span class="menu__rule" aria-hidden="true"></span>
+      <div class="menu__col menu__col--projects">
+        <button class="nav__toggle nav__projects" data-menu="projects">Projects</button>
+        <ul class="menu__list menu__panel" data-panel="projects">
+          <li><a href="projects/village-app.html">Village app</a></li>
+          <li><a href="projects/northern-bass.html">Northern Bass</a></li>
+          <li><a href="projects/mattr.html">MATTR</a></li>
+          <li><a href="projects/nestle-binny.html">Nestlé<span class="work__dash"> - </span>Binny</a></li>
+          <li><a href="projects/recommend.html">recommend</a></li>
+          <li><a href="projects/macbeth.html">Macbeth</a></li>
+        </ul>
+      </div>
+      <div class="menu__col menu__col--about">
+        <button class="nav__toggle nav__about" data-menu="about">About</button>
+        <div class="menu__about menu__panel" data-panel="about">
+          <p>G’day! I’m Alistair a Motion Designer who loves dabbling in all sorts of creative mediums to help brands turn ideas into engaging stories, experiences and products.</p>
+          <p class="menu__links">
+            <a href="mailto:alistairkincaid@gmail.com" aria-label="Email alistairkincaid@gmail.com">Email <span aria-hidden="true">↗</span></a>
+            <a href="https://www.instagram.com/schmutz_studios/" target="_blank" rel="noopener" aria-label="Instagram @schmutz_studios">Instagram <span aria-hidden="true">↗</span></a>
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <main>
+    <!-- ============ SECTION 1 · PORTAL ============ -->
+    <section class="hero">
+      <div class="portal" id="portal">
+        <svg class="portal__label" viewBox="0 0 640 877" aria-hidden="true">
+          <path id="arc" d="M -50 215 A 385 385 0 0 1 690 215" fill="none"/>
+          <text><textPath href="#arc" startOffset="50%" text-anchor="middle">Alistair Kincaid · Visual Designer</textPath></text>
+        </svg>
+        <button class="portal__frame" id="portalBtn" aria-label="Play showreel">
+          <div class="portal__window">
+            <video class="portal__video" src="assets/video/portal-clip.mp4"
+                   autoplay muted loop playsinline preload="auto"></video>
+            <span class="portal__shade" aria-hidden="true"></span>
+          </div>
+          <!-- play sits beneath the frame, so the checkered border covers it at the edges -->
+          <span class="portal__play" aria-hidden="true">
+            <span class="is-on"></span><span></span><span></span>
+          </span>
+          <img class="portal__art" id="portalArt" src="assets/img/portal-frame.png" alt="" draggable="false">
+        </button>
+      </div>
+    </section>
+
+    <!-- ============ SECTION 2 · PROJECTS ============ -->
+    <section class="work" id="work">
+
+      <p class="work__label">Projects</p>
+      <ul class="work__list">
+        <li><a href="projects/village-app.html" data-preview="assets/img/projects/square/village-app.png" data-preview-video="assets/video/previews/village-app.mp4">Village app</a></li>
+        <li><a href="projects/northern-bass.html" data-preview="assets/img/projects/square/northern-bass.png" data-preview-video="assets/video/previews/northern-bass.mp4">Northern Bass</a></li>
+        <li><a href="projects/mattr.html"         data-preview="assets/img/projects/square/mattr.png" data-preview-video="assets/video/previews/mattr.mp4">MATTR</a></li>
+        <li><a href="projects/nestle-binny.html"  data-preview="assets/img/projects/square/nestle-binny.png" data-preview-video="assets/video/previews/nestle-binny.mp4">Nestlé<span class="work__dash"> - </span>Binny</a></li>
+        <li><a href="projects/recommend.html"     data-preview="assets/img/projects/square/recommend.png" data-preview-video="assets/video/previews/recommend.mp4">recommend</a></li>
+        <li><a href="projects/macbeth.html"       data-preview="assets/img/projects/square/macbeth.png" data-preview-video="assets/video/previews/macbeth.mp4">Macbeth</a></li>
+      </ul>
+
+      <!-- Circular project preview that replaces the cursor over a title -->
+      <div class="preview" id="preview" aria-hidden="true">
+        <img class="preview__img" alt="">
+        <!-- projects with data-preview-video get their own looping clip here (added by js/main.js) -->
+      </div>
+    </section>
+  </main>
+
+  <!-- ============ FOOTER ============ -->
+  <footer class="footer">
+    <div class="footer__head">
+      <h2 class="footer__title">Lets chin wag.</h2>
+      <a class="footer__circle" href="#top" aria-label="Back to top"><span class="footer__circle-arrow" aria-hidden="true">↑</span></a>
+    </div>
+    <div class="footer__row">
+      <p class="footer__email">Email: <a href="mailto:alistairkincaid@gmail.com"><span class="footer__addr">alistairkincaid@gmail.com</span><span class="footer__arrow" aria-hidden="true">↗</span></a></p>
+      <p class="footer__insta">Instagram: <a href="https://www.instagram.com/schmutz_studios/" target="_blank" rel="noopener">@schmutz_studios</a></p>
+    </div>
+  </footer>
+
+  <!-- ============ FULL-SCREEN SHOWREEL ============ -->
+  <!-- The window grows out of the portal: arch → rectangle, then the reel plays (js/main.js) -->
+  <div class="reel" id="reel" aria-hidden="true" role="dialog" aria-label="Showreel 2025">
+    <div class="reel__stage" id="reelStage">
+      <div class="reel__window" id="reelWindow">
+        <!-- data-portrait-src: the 9:16 reel for phones (portrait screens) -->
+        <video class="reel__video" id="reelVideo" src="assets/video/reel-2026-cut4.mp4" data-portrait-src="assets/video/reel-2026-9x16-v2.mp4"
+               playsinline preload="metadata"></video>
+        <!-- copy of the portal clip, so the morph starts on the frame you clicked -->
+        <video class="reel__teaser" id="reelTeaser" src="assets/video/portal-clip.mp4"
+               muted loop playsinline preload="auto"></video>
+        <!-- click the video to pause: same 50% black wash as the portal hover + the static play button -->
+        <button class="reel__toggle" id="reelToggle" aria-label="Pause showreel">
+          <span class="reel__shade" aria-hidden="true"></span>
+          <img class="reel__play" src="assets/img/play/play-static.svg" alt="" draggable="false">
+        </button>
+        <!-- top strip: soft black gradient with the close X, shows on hover with the player bar -->
+        <div class="reel__top">
+          <button class="reel__close" id="reelClose" aria-label="Close showreel">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4L20 20M20 4L4 20"/></svg>
+          </button>
+        </div>
+        <!-- player bar: slides up on hover (and while paused); click or drag the line to scrub -->
+        <div class="reel__bar" id="reelBar">
+          <span class="reel__time" id="reelTime">0:00</span>
+          <div class="reel__scrub" id="reelScrub" role="slider" tabindex="0" aria-label="Seek" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+            <span class="reel__track"></span>
+            <span class="reel__played"></span>
+            <span class="reel__knob"></span>
+          </div>
+          <span class="reel__time" id="reelDuration">0:00</span>
+          <!-- volume: speaker (click = mute); hover it for the upright volume slider -->
+          <div class="reel__volume" id="reelVolume" data-level="2">
+            <button class="reel__speaker" id="reelSpeaker" aria-label="Mute">
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path class="speaker__body" d="M3.5 9.2h3.6L12 5v14l-4.9-4.2H3.5z"/>
+                <path class="speaker__wave speaker__wave--1" d="M15.2 9.2a4 4 0 0 1 0 5.6"/>
+                <path class="speaker__wave speaker__wave--2" d="M18 6.4a8 8 0 0 1 0 11.2"/>
+              </svg>
+            </button>
+            <!-- pops up above the speaker on hover: an upright line with a sideways thumb -->
+            <div class="reel__volpop">
+              <div class="reel__vol">
+                <span class="reel__track"></span>
+                <span class="reel__played"></span>
+                <input class="reel__slider" id="reelSlider" type="range" min="0" max="1" step="0.01" value="1" aria-label="Volume">
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="js/main.js?v=20261204b"></script>
+</body>
+</html>
