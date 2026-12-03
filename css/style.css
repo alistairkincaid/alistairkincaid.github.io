@@ -1077,3 +1077,6 @@ html.is-lightbox { overflow: hidden; }
   .reel__speaker::after, .reel__fs::after { content: ""; position: absolute; inset: -12px -8px; }
   .nav__burger::after, .nav__close::after { inset: -15px; }
 }
+
+/* Focus outlines only for keyboard use (js/main.js adds .is-keyboard on a key press, removes it on a tap/click) */
+html:not(.is-keyboard) :focus-visible { outline: none !important; }

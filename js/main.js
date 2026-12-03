@@ -3,6 +3,13 @@
   const canHover = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
   const lerp = (a, b, t) => a + (b - a) * t;
 
+  /* The dashed focus outlines are for keyboard users only: a key press (Tab, arrows, Enter…)
+     turns them on, any tap or click turns them off again. Without this, phones draw them
+     after a tap whenever the code moves focus (e.g. onto the reel's close button). */
+  const root = document.documentElement;
+  window.addEventListener('keydown', e => { if (!e.metaKey && !e.ctrlKey && !e.altKey) root.classList.add('is-keyboard'); }, true);
+  window.addEventListener('pointerdown', () => root.classList.remove('is-keyboard'), true);
+
   /* Links to other websites always open in a new tab (mailto: links are left to the mail app) */
   document.querySelectorAll('a[href^="http"]').forEach(a => {
     if (a.origin === location.origin) return;
