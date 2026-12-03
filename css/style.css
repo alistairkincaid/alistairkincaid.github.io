@@ -991,7 +991,8 @@ ul { list-style: none; margin: 0; padding: 0; }
   /* phones: the hero and the project list size to what's in them (on a tall phone a full
      screen each left big empty bands above the portal and between the two) */
   .hero { min-height: 0; padding: calc(var(--nav-size) * 7 + 96px) var(--gutter) 160px; }
-  .work { min-height: 0; padding-top: 112px; padding-bottom: 112px; }
+  .work { min-height: 0; padding-top: 152px; padding-bottom: 152px; }
+  .work__list { line-height: 1.65; }   /* a little more air between the titles on phones */
   .nav { gap: 1rem; }
 }
 
