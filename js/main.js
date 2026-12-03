@@ -902,16 +902,33 @@ clips.forEach(c => { if (c.pv) ahead.observe(c.box); });
   }
   // the resting portal is the sequence's first frame (assets/img/portal-frame.png): same treatment
   const portalArtImg = document.getElementById('portalArt');
+  // The portal stays hidden until its border (squares filled) and the clip's first-frame still
+  // are both ready, then fades in as one piece, so neither turns up before the other
+  let artDone, posterDone;
+  const artReady = new Promise(r => artDone = r);
+  const posterReady = new Promise(r => {
+    const src = portalVideo.getAttribute('poster');
+    if (!src) return r();
+    const im = new Image(); im.onload = im.onerror = () => r(); im.src = src;
+  });
+  const showPortal = () => portalBtn.classList.add('is-ready');
+  Promise.all([artReady, posterReady]).then(showPortal);
+  setTimeout(showPortal, 3000);   // never leave it hidden if something is slow or fails
   const fillPortalArt = () => setTimeout(() => {
     try {
       const { naturalWidth: W, naturalHeight: H } = portalArtImg;
-      portalArtImg.src = blackSquares(portalArtImg, W, H, W / 2, H * .55, Math.round(W / 150)).toDataURL('image/png');
-    } catch (e) { /* keep the plain image */ }
+      const filled = blackSquares(portalArtImg, W, H, W / 2, H * .55, Math.round(W / 150)).toDataURL('image/png');
+      portalArtImg.addEventListener('load', () => artDone(), { once: true });
+      portalArtImg.src = filled;
+    } catch (e) { artDone(); /* keep the plain image */ }
   }, 0);
   if (portalArtImg && !portalArtImg.src.startsWith('data:')) {
     if (portalArtImg.complete && portalArtImg.naturalWidth) fillPortalArt();
-    else portalArtImg.addEventListener('load', fillPortalArt, { once: true });
-  }
+    else {
+      portalArtImg.addEventListener('load', fillPortalArt, { once: true });
+      portalArtImg.addEventListener('error', () => artDone(), { once: true });
+    }
+  } else artDone();
   if (document.readyState === 'complete') setTimeout(() => loadSeq(), 300); else window.addEventListener('load', () => setTimeout(() => loadSeq(), 300));
   portalBtn.addEventListener('pointerenter', () => loadSeq(), { once: true });
   // buffer the start of the reel once the page has settled, so on click it plays straight away

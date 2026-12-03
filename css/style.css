@@ -206,8 +206,10 @@ ul { list-style: none; margin: 0; padding: 0; }
   display: block;
   width: 100%;
   aspect-ratio: 640 / 877;
-  transition: transform .5s var(--ease);
+  transition: transform .5s var(--ease), opacity .6s var(--ease);
 }
+/* hidden until the border and the clip's first frame have both loaded (js/main.js), then they fade in together */
+.portal__frame:not(.is-ready) { opacity: 0; }
 .portal__frame:hover { transform: scale(1.02); }
 .portal__frame:focus-visible { outline: 2px dashed var(--purple); outline-offset: 8px; }
 .portal__window {
