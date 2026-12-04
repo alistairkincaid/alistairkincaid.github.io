@@ -315,7 +315,19 @@
      data-preview-rate  playback speed for the preview loop (e.g. 0.85 = 85% speed)
      data-youtube  stand-in until the files are in: the YouTube thumbnail, and on click
                    the YouTube player in the box
+     data-mobile-src / data-mobile-preview / data-mobile-poster
+                   a 9:16 version for phones (screens up to 640px wide): used there instead of
+                   data-src / data-preview / data-poster, and the box becomes 9:16
      With none of these the box stays a labelled placeholder. */
+  if (window.matchMedia('(max-width: 640px)').matches) {
+    document.querySelectorAll('.clip[data-mobile-src]').forEach(c => {
+      const d = c.dataset;
+      d.src = d.mobileSrc;
+      if (d.mobilePreview) d.preview = d.mobilePreview; else delete d.preview;
+      if (d.mobilePoster) d.poster = d.mobilePoster; else delete d.poster;
+      c.style.setProperty('--ratio', '9 / 16');
+    });
+  }
   {
     const PREVIEW_S = 5;
     const MAX_VOLUME = .6;            // same ceiling as the reel
