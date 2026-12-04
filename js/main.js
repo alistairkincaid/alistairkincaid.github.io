@@ -271,6 +271,12 @@
      near the screen, play while in view and pause when scrolled away, so the page stays light ---- */
   {
     const clips = document.querySelectorAll('.media video[data-src]');
+    // phones (up to 640px wide): use the 9:16 version where there is one (data-mobile-src), in a 9:16 box
+    if (window.matchMedia('(max-width: 640px)').matches) clips.forEach(v => {
+      if (!v.dataset.mobileSrc) return;
+      v.dataset.src = v.dataset.mobileSrc;
+      v.closest('.media').style.setProperty('--ratio', '9 / 16');
+    });
     if (clips.length && 'IntersectionObserver' in window) {
       const io = new IntersectionObserver(entries => entries.forEach(({ target: v, isIntersecting }) => {
         if (isIntersecting) {
